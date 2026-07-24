@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandra Chsherbinina — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --paper:#FAF6EF;
+    --paper-dim:#F1EBDD;
+    --amber:#C98A3E;
+    --amber-deep:#A66B27;
+    --slate:#4C6B72;
+    --text:#1F2430;
+    --text-soft:#5B5F6B;
+    --line:rgba(20,33,61,0.12);
+    --max:1040px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,239,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;}
+  .nav-name{font-family:'Fraunces',serif;font-weight:600;font-size:19px;}
+  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    text-decoration:none;font-size:13.5px;letter-spacing:0.04em;text-transform:uppercase;
+    color:var(--text-soft);font-weight:500;
+    border-bottom:1px solid transparent;padding-bottom:2px;
+    transition:color .2s, border-color .2s;
+  }
+  .nav-links a:hover{color:var(--amber-deep);border-color:var(--amber-deep);}
+  @media (max-width:640px){ .nav-links{gap:16px;} .nav-links a{font-size:11.5px;} }
+
+  /* HERO */
+  header.hero{
+    padding:100px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;color:var(--amber-deep);
+    text-transform:uppercase;letter-spacing:0.12em;
+    margin:0 0 18px;
+  }
+  header.hero h1{
+    font-size:clamp(38px,6vw,62px);
+    line-height:1.05;
+    margin:0 0 22px;
+    max-width:820px;
+  }
+  header.hero h1 em{
+    font-style:italic;color:var(--amber-deep);
+  }
+  .hero-sub{
+    font-size:18px;color:var(--text-soft);max-width:560px;margin:0 0 48px;
+  }
+
+  /* JOURNEY LINE — signature element */
+  .journey{
+    margin-top:20px;
+    position:relative;
+  }
+  .journey-track{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 4px;
+  }
+  .journey-track::before{
+    content:'';
+    position:absolute;
+    left:6px;right:6px;top:50%;
+    height:1px;
+    background:repeating-linear-gradient(to right, var(--ink) 0 6px, transparent 6px 11px);
+    opacity:0.35;
+    transform:translateY(-50%);
+  }
+  .stop{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+    background:var(--paper);
+    padding:0 6px;
+    flex:1;
+  }
+  .stop .dot{
+    width:11px;height:11px;border-radius:50%;
+    background:var(--amber);
+    border:2px solid var(--paper);
+    box-shadow:0 0 0 1.5px var(--ink);
+    margin-bottom:10px;
+  }
+  .stop:first-child .dot, .stop:last-child .dot{background:var(--ink);}
+  .stop .place{font-family:'Fraunces',serif;font-weight:600;font-size:15px;color:var(--ink);}
+  .stop .yr{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--text-soft);margin-top:3px;}
+  @media (max-width:640px){
+    .stop .place{font-size:11.5px;}
+    .stop .yr{display:none;}
+  }
+  .journey-stats{
+    display:flex;gap:40px;margin-top:34px;flex-wrap:wrap;
+  }
+  .stat b{font-family:'Fraunces',serif;font-size:26px;color:var(--ink);display:block;}
+  .stat span{font-size:12.5px;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.05em;}
+
+  /* SECTIONS */
+  section{padding:76px 0;border-top:1px solid var(--line);}
+  section#work{background:var(--paper-dim);}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:44px;}
+  .section-num{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--amber-deep);
+  }
+  h2.title{font-size:clamp(26px,3.4vw,36px);margin:0;}
+
+  /* PERSONAL STATEMENT */
+  .statement{
+    font-family:'Fraunces',serif;font-weight:400;font-size:clamp(21px,2.6vw,27px);
+    line-height:1.55;max-width:780px;color:var(--ink);
+  }
+  .statement .cap::first-letter{
+    font-size:64px;float:left;line-height:0.8;padding:6px 8px 0 0;color:var(--amber-deep);font-weight:600;
+  }
+
+  /* BIO */
+  .bio-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start;}
+  @media (max-width:760px){.bio-grid{grid-template-columns:1fr;}}
+  .bio-label{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate);}
+  .bio-text p{margin:0 0 16px;color:var(--text);}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;}
+  @media (max-width:640px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-item{
+    display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .skill-item .idx{font-family:'IBM Plex Mono',monospace;color:var(--amber-deep);font-size:13px;padding-top:2px;}
+  .skill-item strong{display:block;font-family:'Fraunces',serif;font-size:16.5px;color:var(--ink);margin-bottom:2px;}
+  .skill-item p{margin:0;font-size:14px;color:var(--text-soft);}
+
+  /* VOLUNTEER */
+  .vol-list{display:flex;flex-direction:column;gap:0;}
+  .vol-item{
+    display:grid;grid-template-columns:160px 1fr;gap:24px;
+    padding:22px 0;border-bottom:1px solid var(--line);
+  }
+  @media (max-width:640px){.vol-item{grid-template-columns:1fr;gap:6px;}}
+  .vol-item .place{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber-deep);text-transform:uppercase;letter-spacing:0.03em;}
+  .vol-item h3{margin:0 0 6px;font-size:18px;}
+  .vol-item p{margin:0;color:var(--text-soft);font-size:14.5px;}
+
+  /* WORK — index rail */
+  .work-index{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:56px;
+  }
+  .work-index a{
+    text-decoration:none;font-size:13px;font-family:'IBM Plex Mono',monospace;
+    border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:20px;color:var(--text-soft);
+    transition:.2s;
+  }
+  .work-index a:hover{border-color:var(--amber-deep);color:var(--amber-deep);}
+
+  .work-piece{margin-bottom:88px;padding-top:8px;scroll-margin-top:80px;}
+  .work-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--slate);
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;
+  }
+  .work-piece h3{font-size:clamp(22px,2.8vw,29px);margin:0 0 14px;}
+  .work-desc{color:var(--text-soft);max-width:700px;margin-bottom:26px;font-size:15px;}
+  .work-desc strong{color:var(--text);}
+
+  .download-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;font-size:13px;
+    padding:11px 18px;border-radius:6px;margin-bottom:30px;
+    transition:background .2s;
+  }
+  .download-btn:hover{background:var(--amber-deep);}
+  .download-btn svg{width:14px;height:14px;}
+
+  /* before/after cards */
+  .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0;}
+  @media (max-width:700px){.ba-grid{grid-template-columns:1fr;}}
+  .ba-card{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:#fff;}
+  .ba-card.before{border-left:3px solid #B5474A;}
+  .ba-card.after{border-left:3px solid var(--slate);}
+  .ba-card .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-soft);margin-bottom:8px;display:block;}
+  .ba-card p{margin:0;font-size:14.5px;}
+  .ba-card.before p{color:#8b3336;font-style:italic;}
+  .ba-card.after p{color:var(--ink);}
+
+  .findings-list{margin:22px 0;padding:0;list-style:none;}
+  .findings-list li{
+    display:grid;grid-template-columns:32px 1fr;gap:14px;
+    padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;
+  }
+  .findings-list li b{font-family:'Fraunces',serif;color:var(--ink);}
+  .findings-list .fnum{font-family:'IBM Plex Mono',monospace;color:var(--amber-deep);}
+
+  /* image gallery */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+  @media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:500px){.gallery{grid-template-columns:1fr;}}
+  .gallery figure{margin:0;cursor:pointer;}
+  .gallery img{
+    width:100%;display:block;border-radius:6px;border:1px solid var(--line);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .gallery img:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,33,61,0.15);}
+  .gallery figcaption{font-size:12px;color:var(--text-soft);margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+
+  /* quadrant mini */
+  .quad-mini{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:360px;margin:22px 0;
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  }
+  .quad-mini div{padding:14px;font-size:12.5px;font-family:'IBM Plex Mono',monospace;}
+  .qw{background:#DCE9E1;color:#2C5140;}
+  .bb{background:#F3E4CC;color:#7A5420;}
+  .nth{background:#EDEAE0;color:#5B5F6B;}
+  .dp{background:#EBD9D9;color:#7A3A3A;}
+
+  /* lightbox */
+  .lightbox{
+    display:none;position:fixed;inset:0;background:rgba(20,20,26,0.92);
+    z-index:100;align-items:center;justify-content:center;padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:92vw;max-height:88vh;border-radius:4px;}
+  .lightbox-close{
+    position:absolute;top:24px;right:32px;color:#fff;font-size:28px;cursor:pointer;
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  footer{padding:50px 0;text-align:center;color:var(--text-soft);font-size:13px;}
+  footer p{margin:4px 0;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">Alexandra Chsherbinina</div>
+    <ul class="nav-links">
+      <li><a href="#statement">Statement</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="#work">Work</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">NYU — PR &amp; Journalism → Documentation &amp; UX Writing</p>
+    <h1>Making complicated things <em>clear</em> — that's the whole job.</h1>
+    <p class="hero-sub">Portfolio of writing, research, and product work from my time at NYU, with a focus on my current internship reviewing API documentation for accessibility and usability.</p>
+
+    <div class="journey">
+      <div class="journey-track">
+        <div class="stop"><div class="dot"></div><div class="place">Kyzylorda</div><div class="yr">childhood</div></div>
+        <div class="stop"><div class="dot"></div><div class="place">Astana</div><div class="yr">age 17</div></div>
+        <div class="stop"><div class="dot"></div><div class="place">United States</div><div class="yr">arrival</div></div>
+        <div class="stop"><div class="dot"></div><div class="place">New York City</div><div class="yr">5 yrs ago</div></div>
+      </div>
+      <div class="journey-stats">
+        <div class="stat"><b>26</b><span>U.S. states visited</span></div>
+        <div class="stat"><b>5</b><span>years in New York</span></div>
+        <div class="stat"><b>2</b><span>countries called home</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="statement">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2 class="title">Personal Statement</h2></div>
+    <p class="statement cap">I believe that good communication is an act of translation — turning something complex into something a person can actually use. That belief has shaped every step of my path: from writing for business journals in Kazakhstan, to working in hospitality where I learned to read what people need before they ask, to now studying at NYU and reviewing API documentation for accessibility and clarity during my internship. I'm drawn to work that sits at the intersection of language, technology, and empathy — making systems easier for real people to understand, whether that's a developer reading an API guide or a customer navigating a new platform. My goal is to build a career where I keep doing exactly that: making complicated things clear.</p>
+  </div>
+</section>
+
+<section id="bio">
+  <div class="wrap bio-grid">
+    <div class="bio-label">Short Bio</div>
+    <div class="bio-text">
+      <p>I grew up in a small town in Kazakhstan, where curiosity showed up early — through dance, languages, and an appetite for learning anything new. I finished school with top honors and moved alone to the capital at 17 to study PR &amp; Journalism, writing for business publications and later working in the hospitality industry.</p>
+      <p>Eventually, I made the leap to the United States to build my English fluency and pursue new opportunities — a decision that's taken me to 26 U.S. states and counting. Five years ago, I moved to New York City on my own, and I'm now completing my master's degree at NYU.</p>
+      <p>My current internship focuses on improving the accessibility and usability of technical API documentation — work that combines my journalism background with a growing interest in tech and UX writing. I care about clear communication, cross-cultural adaptability, and building things — articles, systems, documentation — that genuinely help people.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2 class="title">Skills &amp; Abilities</h2></div>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="idx">01</span><div><strong>Technical documentation &amp; accessibility review</strong><p>Auditing API documentation for clarity, consistency, and usability</p></div></div>
+      <div class="skill-item"><span class="idx">02</span><div><strong>Business &amp; journalistic writing</strong><p>Published articles for business publications in Kazakhstan</p></div></div>
+      <div class="skill-item"><span class="idx">03</span><div><strong>Cross-functional communication</strong><p>Translating technical concepts for non-technical audiences</p></div></div>
+      <div class="skill-item"><span class="idx">04</span><div><strong>Prioritization frameworks</strong><p>Impact/Effort backlog scoring and quadrant analysis</p></div></div>
+      <div class="skill-item"><span class="idx">05</span><div><strong>Multilingual communicator</strong><p>Cross-cultural fluency built across Kazakhstan and the U.S.</p></div></div>
+      <div class="skill-item"><span class="idx">06</span><div><strong>Adaptability &amp; independent problem-solving</strong><p>Built a life and career across two countries and 26 U.S. states</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="volunteer">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2 class="title">Volunteer Work</h2></div>
+    <div class="vol-list">
+      <div class="vol-item"><div class="place">Kazakhstan</div><div><h3>Charity Community Member</h3><p>Participated in community charity initiatives during university years in Astana.</p></div></div>
+      <div class="vol-item"><div class="place">New York City</div><div><h3>Animal Shelter Volunteer</h3><p>Ongoing volunteer work supporting a local animal shelter.</p></div></div>
+      <div class="vol-item"><div class="place">Florida</div><div><h3>Ronald McDonald House Charities</h3><p>Participated in charity events (x2) during an internship in Florida.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">04</span><h2 class="title">Work Samples &amp; Projects</h2></div>
+
+    <div class="work-index">
+      <a href="#work-report">API Accessibility Report</a>
+      <a href="#work-backlog">Impact/Effort Backlog</a>
+      <a href="#work-ppt">Competitive Gap Presentation</a>
+      <a href="#work-pulsepay">PulsePay Personas</a>
+      <a href="#work-gametheory">Game Theory Solution</a>
+    </div>
+
+    <!-- 1: API accessibility report -->
+    <div class="work-piece" id="work-report">
+      <p class="work-tag">Internship — Work Sample</p>
+      <h3>Webull Broker API — Documentation Accessibility Review</h3>
+      <p class="work-desc">A full audit of Webull's Broker &amp; Developer API documentation, identifying systemic clarity issues and proposing concrete rewrites. The review covers naming inconsistencies, repeated boilerplate, missing context for first-time readers, and confusing page-to-page navigation across every API category.</p>
+      <a class="download-btn" href="files/Webull_API_Website_Findings.docx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Download full report (.docx)
+      </a>
+
+      <ul class="findings-list">
+        <li><span class="fnum">01</span><div><b>Hidden multi-step dependencies</b> — workflows that silently depend on earlier steps without saying so</div></li>
+        <li><span class="fnum">02</span><div><b>Repeated auth details</b> instead of a single referenced source</div></li>
+        <li><span class="fnum">03</span><div><b>Copy-pasted error examples</b> reused across unrelated endpoints</div></li>
+        <li><span class="fnum">04</span><div><b>Inconsistent category-level intros</b> — some sections orient the reader, most don't</div></li>
+      </ul>
+
+      <div class="ba-grid">
+        <div class="ba-card before"><span class="tag">Before — Trading API</span><p>"Trading API Management Interfaces"</p></div>
+        <div class="ba-card after"><span class="tag">After</span><p>"Endpoints for placing and managing your own trades across stocks, options, futures, crypto, and event contracts."</p></div>
+        <div class="ba-card before"><span class="tag">Before — Market Data API</span><p>"Market Data Interfaces"</p></div>
+        <div class="ba-card after"><span class="tag">After</span><p>"Endpoints for accessing real-time and historical market data — quotes and pricing for stocks, futures, crypto, and event contracts."</p></div>
+      </div>
+    </div>
+
+    <!-- 2: xlsx backlog -->
+    <div class="work-piece" id="work-backlog">
+      <p class="work-tag">Internship — Work Sample</p>
+      <h3>Impact / Effort Prioritization Backlog</h3>
+      <p class="work-desc">Every documentation fix from the review, logged and scored on an Impact/Effort framework so engineering and content leads could prioritize what to fix first — separating one-paragraph quick wins from larger structural rebuilds.</p>
+      <a class="download-btn" href="files/Webull_API_Master.xlsx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Download backlog (.xlsx)
+      </a>
+      <div class="quad-mini">
+        <div class="qw">Quick Win<br>high impact, low effort</div>
+        <div class="bb">Big Bet<br>high impact, high effort</div>
+        <div class="nth">Nice to Have<br>low impact, low effort</div>
+        <div class="dp">Deprioritize<br>low impact, high effort</div>
+      </div>
+      <p class="work-desc" style="margin-top:-6px;">Example logged as a Quick Win: adding routing rows for two missing APIs to the existing "Getting Started" table — <em>"editing an existing table, no new content model needed."</em></p>
+    </div>
+
+    <!-- 3: PPT -->
+    <div class="work-piece" id="work-ppt">
+      <p class="work-tag">Internship — Visual Presentation</p>
+      <h3>Webull Institutional Portal: Competitive Gap Assessment &amp; Strategic Roadmap</h3>
+      <p class="work-desc">A 3-week evaluation of Webull's Institutional Portal against key market benchmarks (IBKR, Alpaca, Goldman Sachs/Morgan Stanley Prime, Fidelity Institutional), mapping feature gaps to the institutional segments they block and proposing a phased roadmap.</p>
+      <a class="download-btn" href="files/Broker_Portal_PPT.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Download full presentation (.pdf)
+      </a>
+      <div class="gallery">
+        <figure onclick="openLightbox('images/web-01-title.jpg')"><img src="images/web-01-title.jpg" loading="lazy"><figcaption>Title slide</figcaption></figure>
+        <figure onclick="openLightbox('images/web-02-personas.jpg')"><img src="images/web-02-personas.jpg" loading="lazy"><figcaption>Persona adoption blockers</figcaption></figure>
+        <figure onclick="openLightbox('images/web-03-heatmap.jpg')"><img src="images/web-03-heatmap.jpg" loading="lazy"><figcaption>Capabilities heatmap</figcaption></figure>
+        <figure onclick="openLightbox('images/web-04-roadmap.jpg')"><img src="images/web-04-roadmap.jpg" loading="lazy"><figcaption>3-horizon roadmap</figcaption></figure>
+        <figure onclick="openLightbox('images/web-05-northstar.jpg')"><img src="images/web-05-northstar.jpg" loading="lazy"><figcaption>North Star architecture</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 4: PulsePay -->
+    <div class="work-piece" id="work-pulsepay">
+      <p class="work-tag">NYU Coursework — Group Project</p>
+      <h3>Project PulsePay: User Personas</h3>
+      <p class="work-desc">A group project developing four user personas for a proposed event-ticketing and payment platform — each mapped to distinct needs, goals, and pain points, from a corporate sales manager coordinating premium packages to a longtime season-ticket holder who wants technology that stays out of his way.</p>
+      <a class="download-btn" href="files/Group_2__Project_PulsePay__User_Personas.pptx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Download presentation (.pptx)
+      </a>
+      <div class="gallery">
+        <figure onclick="openLightbox('images/pp-01-title.jpg')"><img src="images/pp-01-title.jpg" loading="lazy"><figcaption>Title</figcaption></figure>
+        <figure onclick="openLightbox('images/pp-02-tonybio.jpg')"><img src="images/pp-02-tonybio.jpg" loading="lazy"><figcaption>Persona: Tony</figcaption></figure>
+        <figure onclick="openLightbox('images/pp-03-tonyneeds.jpg')"><img src="images/pp-03-tonyneeds.jpg" loading="lazy"><figcaption>Tony — needs &amp; goals</figcaption></figure>
+        <figure onclick="openLightbox('images/pp-04-marcybio.jpg')"><img src="images/pp-04-marcybio.jpg" loading="lazy"><figcaption>Persona: Marcy</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 5: Game theory -->
+    <div class="work-piece" id="work-gametheory">
+      <p class="work-tag">NYU Coursework — Problem Set</p>
+      <h3>Game Theory: Optimal Mixed-Strategy Solution</h3>
+      <p class="work-desc">A group solution to a two-player zero-sum gambling game with no pure-strategy equilibrium. The write-up proves no saddle point exists, then derives each player's optimal mixed strategy by solving for the probability that makes their opponent indifferent between outcomes — landing on a 50/50 strategy for Player A.</p>
+      <a class="download-btn" href="files/Game_Theory_Solution_Ashe_Group.docx" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Download solution (.docx)
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Alexandra Chsherbinina</p>
+  <p>New York University</p>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+function openLightbox(src){
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+</script>
+
+</body>
+</html>
